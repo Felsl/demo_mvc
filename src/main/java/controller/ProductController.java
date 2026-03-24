@@ -29,7 +29,8 @@ public class ProductController extends HttpServlet {
  
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws javax.servlet.ServletException, IOException {
-    	
+    	response.setContentType("text/html;charset=UTF-8");
+    	request.setCharacterEncoding("UTF-8");
         String action = request.getParameter("action");
         System.out.println("Servlet đã chạy, action=" + action);
         response.getWriter().println("<p>Servlet đã chạy, action=" + action + "</p>");
@@ -59,12 +60,17 @@ public class ProductController extends HttpServlet {
     }
 
     private void insertProduct(HttpServletRequest request, HttpServletResponse response) throws Exception {
+    	if(Integer.parseInt(request.getParameter("oder"))<0)
+    	{ System.out.println("Order phải lớn hơn hoặc bằng 0");}
+    	else {
     	ProductClass p = new ProductClass();
         p.setProName(request.getParameter("proName"));
         p.setOder(Integer.parseInt(request.getParameter("oder")));
         p.setActive(request.getParameter("isActive") != null);
         dao.insert(p);
+    	}
         response.sendRedirect("ProductController");
+
     }
 
     private void deleteProduct(HttpServletRequest request, HttpServletResponse response) throws Exception {
@@ -79,12 +85,16 @@ public class ProductController extends HttpServlet {
     }
 
     private void updateProduct(HttpServletRequest request, HttpServletResponse response) throws Exception {
+    	if(Integer.parseInt(request.getParameter("oder"))<0)
+    	{ System.out.println("Order phải lớn hơn hoặc bằng 0");}
+    	else {
     	ProductClass p = new ProductClass();
         p.setProductID(Integer.parseInt(request.getParameter("productID")));
         p.setProName(request.getParameter("proName"));
         p.setOder(Integer.parseInt(request.getParameter("oder")));
         p.setActive(request.getParameter("isActive") != null);
         dao.update(p);
+    	}
         response.sendRedirect("ProductController");
     }
 }
